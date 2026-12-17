@@ -15,3 +15,39 @@ def load_notes():
 def save_notes(notes):
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(notes, f, ensure_ascii=False, indent=4)
+
+def next_id(notes):
+    if not notes:
+        return 1
+    return max(n.get("id", 0) for n in notes) + 1
+
+def create_note(notes, title, text, category, tags):
+    note = {
+        "id": next_id(notes),
+        "title": title,
+        "text": text,
+        "category": category,
+        "tags": tags
+    }
+    notes.append(note)
+    save_notes(notes)
+    return note
+
+def update_note(notes, note_id, title, text, category, tags):
+    for n in notes:
+        if n.get("id") == note_id:
+            n["title"] = title
+            n["text"] = text
+            n["category"] = category
+            n["tags"] = tags
+            save_notes(notes)
+            return True
+    return False
+
+def delete_note(notes, note_id):
+    for i, n in enumerate(notes):
+        if n.get("id") == note_id:
+            notes.pop(i)
+            save_notes(notes)
+            return True
+    return False
