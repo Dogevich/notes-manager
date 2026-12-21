@@ -71,15 +71,16 @@ def run_cli():
             nid = read_int("ID заметки: ")
             if nid is None:
                 continue
+            if not any(n.get("id") == nid for n in notes):
+                print("Заметка не найдена.")
+                continue
             title = input("Новый заголовок: ").strip()
             text = input("Новый текст: ").strip()
             category = input("Новая категория: ").strip()
             tags_raw = input("Новые теги через запятую: ").strip()
             tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
-            if update_note(notes, nid, title, text, category, tags):
-                print("Обновлено.")
-            else:
-                print("Заметка не найдена.")
+            update_note(notes, nid, title, text, category, tags)
+            print("Обновлено.")
         elif c == "4":
             nid = read_int("ID заметки: ")
             if nid is None:
