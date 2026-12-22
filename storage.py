@@ -22,13 +22,7 @@ def next_id(notes):
     return max(n.get("id", 0) for n in notes) + 1
 
 def create_note(notes, title, text, category, tags):
-    note = {
-        "id": next_id(notes),
-        "title": title,
-        "text": text,
-        "category": category,
-        "tags": tags
-    }
+    note = _build_note(next_id(notes), title, text, category, tags)
     notes.append(note)
     save_notes(notes)
     return note
@@ -51,3 +45,26 @@ def delete_note(notes, note_id):
             save_notes(notes)
             return True
     return False
+def _build_note(note_id, title, text, category, tags):
+    return {
+        "id": note_id,
+        "title": title,
+        "text": text,
+        "category": category,
+        "tags": tags
+    }
+
+def export_notes(notes, fmt="txt", filename=None):
+    if not filename:
+        filename = f"export.{fmt}"
+    if fmt == "json":
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(notes, f, ensure_ascii=False, indent=4)
+    else:
+        with open(filename, "w", encoding="utf-8") as f:
+            for n in notes:
+                tags = ", ".join(n.get("tags", []))
+                f.write(f"[{n.get('id')}] {n.get('title')} | {n.get('category')}\n")
+                f.write(f"Теги: {tags}\n")
+                f.write(f"{n.get('text', '')}\n\n")
+    return filename
