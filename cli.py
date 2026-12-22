@@ -1,4 +1,4 @@
-from storage import load_notes, create_note, update_note, delete_note
+from storage import load_notes, create_note, update_note, delete_note, export_notes
 
 def show_menu():
     print("1. Показать все заметки")
@@ -7,6 +7,7 @@ def show_menu():
     print("4. Удалить заметку")
     print("5. Поиск")
     print("6. Фильтр по категории или тегу")
+    print("7. Экспорт заметок (txt/json)")
     print("0. Выход")
 
 def get_choice():
@@ -57,30 +58,21 @@ def run_cli():
         elif c == "1":
             print_notes(notes)
         elif c == "2":
-            title = input("Заголовок: ").strip()
+            title, text, category, tags = ask_note_fields()
             if not title:
                 print("Ошибка: пустой заголовок.")
                 continue
-            text = input("Текст: ").strip()
-            category = input("Категория: ").strip()
-            tags_raw = input("Теги через запятую: ").strip()
-            tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
             create_note(notes, title, text, category, tags)
             print("Заметка создана.")
         elif c == "3":
             nid = read_int("ID заметки: ")
             if nid is None:
                 continue
-            if not any(n.get("id") == nid for n in notes):
+            title, text, category, tags = ask_note_fields()
+            if update_note(notes, nid, title, text, category, tags):
+                print("Обновлено.")
+            else:
                 print("Заметка не найдена.")
-                continue
-            title = input("Новый заголовок: ").strip()
-            text = input("Новый текст: ").strip()
-            category = input("Новая категория: ").strip()
-            tags_raw = input("Новые теги через запятую: ").strip()
-            tags = [t.strip() for t in tags_raw.split(",") if t.strip()]
-            update_note(notes, nid, title, text, category, tags)
-            print("Обновлено.")
         elif c == "4":
             nid = read_int("ID заметки: ")
             if nid is None:
@@ -96,5 +88,14 @@ def run_cli():
             cat = input("Категория (Enter пропустить): ").strip() or None
             tag = input("Тег (Enter пропустить): ").strip() or None
             print_notes(filter_notes(notes, cat, tag))
+        elif c == "7":
+            fmt = input("Формат (txt/json): ").strip().lower()
+            if fmt not in ("txt", "json"):
+                print("Ошибка: формат txt или json.")
+                continue
+            fname = export_notes(notes, fmt)
+            print(f"Экспортировано в {fname}")
         else:
             print("Неверный пункт.")
+
+            
