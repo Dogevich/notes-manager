@@ -47,7 +47,8 @@ def read_int(prompt):
     except ValueError:
         print("Ошибка: нужно число.")
         return None
-
+def parse_tags(raw):
+    return [t.strip() for t in raw.split(",") if t.strip()]
 def run_cli():
     notes = load_notes()
     while True:
@@ -87,7 +88,8 @@ def run_cli():
         elif c == "6":
             cat = input("Категория (Enter пропустить): ").strip() or None
             tag = input("Тег (Enter пропустить): ").strip() or None
-            print_notes(filter_notes(notes, cat, tag))
+            filter_notes = filter_notes(notes, cat, tag)
+            print_notes(filter_notes)
         elif c == "7":
             fmt = input("Формат (txt/json): ").strip().lower()
             if fmt not in ("txt", "json"):
@@ -97,5 +99,6 @@ def run_cli():
             print(f"Экспортировано в {fname}")
         else:
             print("Неверный пункт.")
+            
 
             

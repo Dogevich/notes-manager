@@ -1,4 +1,4 @@
-from cli import search_notes, filter_notes
+from cli import search_notes, filter_notes, parse_tags
 
 SAMPLE = [
     {"id": 1, "title": "Git Flow", "text": "ветки", "category": "Учёба", "tags": ["git", "scrum"]},
@@ -17,7 +17,6 @@ def test_filter_category():
 
 def test_filter_tag():
     assert len(filter_notes(SAMPLE, tag="scrum")) == 1
-    from cli import search_notes, filter_notes, parse_tags
 
 def test_parse_tags():
     assert parse_tags("git, scrum, , xp") == ["git", "scrum", "xp"]
