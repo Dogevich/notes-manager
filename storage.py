@@ -8,7 +8,10 @@ def load_notes():
         return []
     try:
         with open(DATA_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+            if not isinstance(data, list):
+                return []
+            return data
     except Exception:
         return []
 
