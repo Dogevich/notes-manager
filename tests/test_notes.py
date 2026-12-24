@@ -1,3 +1,11 @@
+import storage
+
+def test_load_not_list_json(tmp_path, monkeypatch):
+    bad_file = tmp_path / "bad_notes.json"
+    bad_file.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(storage, "DATA_FILE", str(bad_file))
+    assert storage.load_notes() == []
+
 from cli import search_notes, filter_notes, parse_tags
 
 SAMPLE = [
