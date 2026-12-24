@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+notes.json
+*.pyc
+export.txt
+export.json
+test_export.*
